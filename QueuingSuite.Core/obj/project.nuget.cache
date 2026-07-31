@@ -1,0 +1,13 @@
+{
+  "version": 2,
+  "dgSpecHash": "IBaeua4/TeE=",
+  "success": true,
+  "projectFilePath": "C:\\Users\\wajiz.pk\\Downloads\\Queuing_Suite_\\QueuingSuite\\QueuingSuite.Core\\QueuingSuite.Core.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\wajiz.pk\\.nuget\\packages\\questpdf\\2024.10.3\\questpdf.2024.10.3.nupkg.sha512",
+    "C:\\Users\\wajiz.pk\\.nuget\\packages\\microsoft.netcore.app.ref\\8.0.25\\microsoft.netcore.app.ref.8.0.25.nupkg.sha512",
+    "C:\\Users\\wajiz.pk\\.nuget\\packages\\microsoft.windowsdesktop.app.ref\\8.0.25\\microsoft.windowsdesktop.app.ref.8.0.25.nupkg.sha512",
+    "C:\\Users\\wajiz.pk\\.nuget\\packages\\microsoft.aspnetcore.app.ref\\8.0.25\\microsoft.aspnetcore.app.ref.8.0.25.nupkg.sha512"
+  ],
+  "logs": []
+}

@@ -1,0 +1,55 @@
+<UserControl x:Class="QueuingSuite.App.Views.ComparisonView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:vm="clr-namespace:QueuingSuite.App.ViewModels"
+             xmlns:oxy="http://oxyplot.org/wpf"
+             mc:Ignorable="d"
+             d:DataContext="{d:DesignInstance vm:ComparisonViewModel}">
+
+    <Grid Margin="36">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="24" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0">
+            <TextBlock Text="Comparison" Style="{StaticResource PageTitleText}" />
+            <TextBlock Text="See how variability shapes queue length: M/M/1, M/G/1 and G/G/1 plotted together as traffic intensity rises." Style="{StaticResource PageSubtitleText}" />
+        </StackPanel>
+
+        <Grid Grid.Row="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="300" />
+                <ColumnDefinition Width="24" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <Border Grid.Column="0" Style="{StaticResource CardBorder}" VerticalAlignment="Top">
+                <StackPanel>
+                    <TextBlock Text="Shared Parameters" Style="{StaticResource CardTitleText}" />
+
+                    <TextBlock Text="SERVICE RATE μ" Style="{StaticResource FieldLabelText}" />
+                    <TextBox Style="{StaticResource InputTextBox}" Text="{Binding ServiceRate, UpdateSourceTrigger=PropertyChanged, StringFormat=N4}" Margin="0,0,0,14" />
+
+                    <TextBlock Text="SERVICE SCV, Cs² (used by M/G/1 and G/G/1)" Style="{StaticResource FieldLabelText}" />
+                    <TextBox Style="{StaticResource InputTextBox}" Text="{Binding ServiceScv, UpdateSourceTrigger=PropertyChanged, StringFormat=N4}" Margin="0,0,0,14" />
+
+                    <TextBlock Text="ARRIVAL SCV, Ca² (used by G/G/1 only)" Style="{StaticResource FieldLabelText}" />
+                    <TextBox Style="{StaticResource InputTextBox}" Text="{Binding ArrivalScv, UpdateSourceTrigger=PropertyChanged, StringFormat=N4}" Margin="0,0,0,4" />
+
+                    <TextBlock TextWrapping="Wrap" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}" Margin="2,14,0,0">
+                        M/M/1 always has Ca² = Cs² = 1 by definition (Poisson arrivals, exponential service),
+                        so it isn't affected by the sliders above — it's shown purely as a baseline.
+                    </TextBlock>
+                </StackPanel>
+            </Border>
+
+            <Border Grid.Column="2" Style="{StaticResource CardBorder}">
+                <oxy:PlotView Model="{Binding ComparisonPlot}" Background="Transparent" />
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>
